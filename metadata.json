@@ -1,0 +1,6 @@
+{
+  "name": "မြန်မာ့စိုက်ပျိုးရေး လမ်းညွှန်",
+  "description": "Comprehensive agricultural guide for Myanmar farmers featuring crop schedules, fertilizers, pest control, and Gemini AI Plant Doctor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
