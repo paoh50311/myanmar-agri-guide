@@ -152,7 +152,7 @@ fun HomeScreen(
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = "သီးနှံမျိုးစုံ စိုက်ပျိုးနည်းနှင့် AI အပင်ဆရာဝန်",
+                                    text = "စိုက်ပျိုးချိန်ပြက္ခဒိန်နှင့် အပင်သက်တမ်းအလိုက် အာဟာရလမ်းညွှန်",
                                     color = MaterialTheme.colorScheme.onPrimary,
                                     fontSize = 18.sp,
                                     fontWeight = FontWeight.Bold
@@ -194,19 +194,19 @@ fun HomeScreen(
                 // Menu Grid Section Header
                 item {
                     Text(
-                        text = if (currentLang == AppLanguage.PAO) "စိုက်ပျိုးရေး ဝန်ဆောင်မှုဖုံႏ (သီးနှံမျိုးစုံစာရင်း)" else "🌱 သီးနှံမျိုးစုံစာရင်းနှင့် မီနူးများ",
+                        text = "🌱 တောင်သူသုံး အဓိက လမ်းညွှန်များနှင့် မီနူးများ",
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                 }
 
-                // Dedicated All Crops List Button (Featured Large Card)
+                // 1. Crop Calendar Feature Card
                 item {
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { onNavigate("crop_list") },
+                            .clickable { onNavigate("crop_calendar") },
                         shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
                         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
@@ -224,24 +224,69 @@ fun HomeScreen(
                                     .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Icon(Icons.Default.Grass, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
+                                Icon(Icons.Default.DateRange, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
                             }
                             Spacer(modifier = Modifier.width(16.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "🌾 သီးနှံမျိုးစုံစာရင်း သီးသန့်ကြည့်ရန်",
+                                    text = "📅 စိုက်ပျိုးချိန် ပြက္ခဒိန် (Crop Calendar)",
                                     fontWeight = FontWeight.Bold,
-                                    fontSize = 16.sp,
+                                    fontSize = 15.sp,
                                     color = MaterialTheme.colorScheme.onPrimaryContainer
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
-                                    text = "မြေပဲ၊ စပါး၊ ကော်ဖီ၊ လက်ဖက်၊ ပြောင်း စသည့် သီးနှံအလိုက် စိုက်နည်းများ",
+                                    text = "ရာသီဥတုနှင့် သင့်လျော်သော သီးနှံအကောင်းဆုံး စိုက်ပျိုးချိန်များ",
                                     fontSize = 12.sp,
                                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
                                 )
                             }
                             Icon(Icons.Default.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                }
+
+                // 2. Growth Stage Guide Feature Card
+                item {
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onNavigate("growth_stage_guide") },
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(20.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(50.dp)
+                                    .clip(CircleShape)
+                                    .background(MaterialTheme.colorScheme.secondary.copy(alpha = 0.2f)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(Icons.Default.Timeline, contentDescription = null, tint = MaterialTheme.colorScheme.secondary, modifier = Modifier.size(28.dp))
+                            }
+                            Spacer(modifier = Modifier.width(16.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "📈 အပင်သက်တမ်းအလိုက် အာဟာရနှင့် ဆေးဖျန်းလမ်းညွှန်",
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 15.sp,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = "ကြီးထွားမှုအဆင့် (၅) ဆင့်အလိုက် မြေဩဇာနှင့် ဆေးဖျန်းနှုန်းထားများ",
+                                    fontSize = 12.sp,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f)
+                                )
+                            }
+                            Icon(Icons.Default.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
                         }
                     }
                 }
@@ -253,19 +298,19 @@ fun HomeScreen(
                     ) {
                         FeatureCard(
                             modifier = Modifier.weight(1f),
-                            title = AppStrings.get(currentLang, "nav_ai"),
-                            subtitle = "Gemini AI ဖြင့် မေးမြန်းရန်",
-                            icon = Icons.Default.Psychology,
-                            color = MaterialTheme.colorScheme.secondaryContainer,
-                            onClick = { onNavigate("ai_doctor") }
+                            title = "သီးနှံမျိုးစုံစာရင်း",
+                            subtitle = "သီးနှံအလိုက် စိုက်နည်းများ",
+                            icon = Icons.Default.Grass,
+                            color = MaterialTheme.colorScheme.tertiaryContainer,
+                            onClick = { onNavigate("crop_list") }
                         )
                         FeatureCard(
                             modifier = Modifier.weight(1f),
-                            title = AppStrings.get(currentLang, "nav_fertilizer"),
-                            subtitle = "NPK မြေဩဇာနှင့် ဆေးဖျန်းနည်း",
-                            icon = Icons.Default.Science,
-                            color = MaterialTheme.colorScheme.tertiaryContainer,
-                            onClick = { onNavigate("fertilizer_guide") }
+                            title = AppStrings.get(currentLang, "nav_ai"),
+                            subtitle = "Gemini AI ဆရာဝန်",
+                            icon = Icons.Default.Psychology,
+                            color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                            onClick = { onNavigate("ai_doctor") }
                         )
                     }
                 }
@@ -277,18 +322,18 @@ fun HomeScreen(
                     ) {
                         FeatureCard(
                             modifier = Modifier.weight(1f),
-                            title = AppStrings.get(currentLang, "nav_tech"),
-                            subtitle = "စမတ်ရေသွင်းနှင့် ဇီဝနည်းပညာ",
+                            title = "အဆင့်မြင့် နည်းပညာ",
+                            subtitle = "စမတ်ရေသွင်းနှင့် မာလ်ချင်း",
                             icon = Icons.Default.Agriculture,
-                            color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
                             onClick = { onNavigate("advanced_tech") }
                         )
                         FeatureCard(
                             modifier = Modifier.weight(1f),
                             title = AppStrings.get(currentLang, "nav_diary"),
-                            subtitle = "ယာခင်းမှတ်စုနှင့် လုပ်ငန်းစဉ်",
+                            subtitle = "ယာခင်းမှတ်စု မှတ်တမ်း",
                             icon = Icons.Default.Book,
-                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
+                            color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
                             onClick = { onNavigate("farm_diary") }
                         )
                     }
@@ -310,12 +355,11 @@ fun HomeScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        // Share APK Button
                         Button(
                             onClick = {
                                 val sendIntent = Intent().apply {
                                     action = Intent.ACTION_SEND
-                                    putExtra(Intent.EXTRA_TEXT, "မြန်မာ့စိုက်ပျိုးရေး လမ်းညွှန် အက်ပ်ကို ဒေါင်းလုဒ်လုပ်ပြီး အသုံးပြုပါ။ ရေးသားသူ - ခွန်အေးထွန်း")
+                                    putExtra(Intent.EXTRA_TEXT, "မြန်မာ့စိုက်ပျိုးရေး လမ်းညွှန် အက်ပ်။ ရေးသားသူ - ခွန်အေးထွန်း")
                                     type = "text/plain"
                                 }
                                 val shareIntent = Intent.createChooser(sendIntent, "APK မျှဝေရန်")
@@ -329,7 +373,6 @@ fun HomeScreen(
                             Text(text = AppStrings.get(currentLang, "nav_share"), fontSize = 12.sp)
                         }
 
-                        // Download App Button
                         OutlinedButton(
                             onClick = {
                                 val sendIntent = Intent().apply {
@@ -350,7 +393,6 @@ fun HomeScreen(
                 }
 
                 item {
-                    // About Author Button
                     OutlinedButton(
                         onClick = { showAboutDialog = true },
                         modifier = Modifier.fillMaxWidth(),

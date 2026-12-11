@@ -154,6 +154,20 @@ class MainActivity : ComponentActivity() {
                                 onBack = { navController.popBackStack() }
                             )
                         }
+                        composable("crop_calendar") {
+                            CropCalendarScreen(
+                                viewModel = viewModel,
+                                currentLang = currentLang,
+                                onBack = { navController.popBackStack() }
+                            )
+                        }
+                        composable("growth_stage_guide") {
+                            GrowthStageGuideScreen(
+                                viewModel = viewModel,
+                                currentLang = currentLang,
+                                onBack = { navController.popBackStack() }
+                            )
+                        }
                     }
                 }
             }

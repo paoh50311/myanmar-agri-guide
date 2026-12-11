@@ -11,6 +11,7 @@ import com.example.data.FarmDiaryEntity
 import com.example.data.MyanmarCropRepository
 import com.example.ui.theme.ThemeMode
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.ai.GenerativeModel
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.QuotaExceededException
@@ -56,6 +57,16 @@ sealed interface AiUiState {
 }
 
 class AgriViewModel(application: Application) : AndroidViewModel(application) {
+    init {
+        try {
+            if (FirebaseApp.getApps(application).isEmpty()) {
+                FirebaseApp.initializeApp(application)
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to initialize FirebaseApp in ViewModel", e)
+        }
+    }
+
     private val farmDao = FarmDatabase.getDatabase(application).farmDao()
 
     // Language State
